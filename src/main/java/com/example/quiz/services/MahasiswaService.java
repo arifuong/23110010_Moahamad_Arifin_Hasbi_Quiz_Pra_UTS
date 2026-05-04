@@ -20,4 +20,29 @@ public class MahasiswaService {
         mahasiswaMap.put(mahasiswa2.getNim(), mahasiswa2);
     }
 
+    public Map<String, Mahasiswa> getAllMahasiswa() {
+        return mahasiswaMap;
+    }
+
+    public Mahasiswa getMahasiswaByNim(String nim) {
+        return mahasiswaMap.get(nim);
+    }
+
+    public Mahasiswa create(Mahasiswa mahasiswa) {
+        mahasiswaMap.put(mahasiswa.getNim(), mahasiswa);
+        return mahasiswa;
+    }
+
+    public Mahasiswa update(String nim, Mahasiswa mahasiswa) {
+        if (mahasiswaMap.containsKey(nim)) {
+            mahasiswaMap.put(nim, mahasiswa);
+            return mahasiswa;
+        }
+        return null;
+    }
+
+    public boolean delete(String nim) {
+        return mahasiswaMap.remove(nim) != null;
+    }
+
 }
